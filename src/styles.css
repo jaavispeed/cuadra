@@ -150,11 +150,11 @@ dialog[open] {
 }
 
 .carrusel-wallets {
-  --asomo-tarjeta: clamp(14px, 3.4vw, 40px);
-  --transform-atras: translateX(var(--asomo-tarjeta)) rotateY(-4deg) scale(0.93);
+  --asomo-tarjeta: clamp(12px, 2vw, 22px);
+  --transform-atras: translateX(var(--asomo-tarjeta)) rotateY(-3deg) scale(0.95);
 
   display: grid;
-  padding-inline: calc(var(--asomo-tarjeta) + 8px);
+  padding-inline: 0 var(--asomo-tarjeta);
   perspective: 2200px;
   touch-action: pan-y;
 }
@@ -174,6 +174,12 @@ dialog[open] {
 .carrusel-wallets-diapositiva[data-posicion='anterior'] {
   z-index: 1;
   transform: var(--transform-atras);
+  transition: transform 180ms var(--ease-calma);
+}
+
+.carrusel-wallets-diapositiva[data-posicion='siguiente']:hover,
+.carrusel-wallets-diapositiva[data-posicion='anterior']:hover {
+  transform: translateX(calc(var(--asomo-tarjeta) + 4px)) rotateY(-3deg) scale(0.94);
 }
 
 .carrusel-wallets-diapositiva[data-posicion='siguiente']::after,

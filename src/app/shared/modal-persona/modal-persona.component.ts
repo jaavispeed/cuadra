@@ -48,7 +48,7 @@ import { ModalDialogoComponent } from '../modal-dialogo/modal-dialogo.component'
             [ngModel]="nombre()"
             (ngModelChange)="nombre.set($event)"
             (blur)="tocado.set(true)"
-            placeholder="Ej. Sofía, Mateo, Hogar"
+            placeholder="Ej. Personal, Pareja, Hogar"
             [attr.aria-invalid]="mostrarError() ? 'true' : null"
             [attr.aria-describedby]="mostrarError() ? 'error-persona-nombre' : null"
             class="mt-2 min-h-[44px] w-full rounded-[14px] border border-[#d3d9e2] dark:border-white/15 bg-white dark:bg-[#1e2025] px-3.5 text-[16px] text-[#161b22] dark:text-[#f3f4f6] placeholder:text-[#656d76] dark:placeholder:text-[#8c95a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"

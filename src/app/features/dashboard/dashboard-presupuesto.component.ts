@@ -68,8 +68,8 @@ type WalletCarrusel = 'principal' | 'ahorro';
             class="tarjeta-giratoria-cuerpo h-full"
             [class.esta-volteada]="walletVolteada()"
           >
-            <div
-              class="tarjeta-giratoria-cara tarjeta-giratoria-frente relative rounded-[26px] border border-[#e6eaf0] dark:border-white/10 bg-white dark:bg-[#16171a] p-6 sm:p-8 hover:border-[#cfd7e3] dark:hover:border-white/20"
+            <article
+              class="tarjeta-giratoria-cara tarjeta-giratoria-frente group relative rounded-[26px] border border-[#e6eaf0] dark:border-white/10 bg-white dark:bg-[#16171a] p-5 sm:p-6 transition-[border-color] duration-150 ease-out hover:border-[#cfd7e3] dark:hover:border-white/20"
               [attr.inert]="walletVolteada() ? '' : null"
             >
               <button
@@ -80,26 +80,11 @@ type WalletCarrusel = 'principal' | 'ahorro';
                 class="absolute inset-0 z-0 cursor-pointer rounded-[26px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1e62ec]"
               ></button>
 
-              <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden rounded-[25px]">
-                <div
-                  class="h-[3px] w-full opacity-85"
-                  [style.background-color]="res.persona.colorIdentidad"
-                ></div>
-                <svg
-                  class="absolute -right-8 -top-10 h-56 w-56 text-[#1e62ec]/[0.05] dark:text-[#5a96ff]/[0.08]"
-                  viewBox="0 0 200 200"
-                  fill="none"
-                >
-                  <circle cx="150" cy="50" r="90" stroke="currentColor" stroke-width="1.25" />
-                  <circle cx="150" cy="50" r="62" stroke="currentColor" stroke-width="1.25" />
-                </svg>
-              </div>
-
-              <div class="pointer-events-none relative z-10 flex h-full flex-col justify-between">
-                <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="pointer-events-none relative z-10 flex h-full flex-col justify-between gap-4">
+                <header class="flex flex-wrap items-center justify-between gap-3">
                   <div class="flex items-center gap-3">
                     <span
-                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold text-white"
+                      class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[12.5px] font-semibold text-white"
                       [style.background-color]="res.persona.colorIdentidad"
                       aria-hidden="true"
                     >
@@ -108,17 +93,20 @@ type WalletCarrusel = 'principal' | 'ahorro';
                     <div>
                       <h1
                         id="titulo-billetera-mensual"
-                        class="text-[18px] sm:text-[20px] font-semibold tracking-tight text-[#161b22] dark:text-[#f3f4f6]"
+                        class="text-[17px] sm:text-[18.5px] font-semibold tracking-[-0.015em] text-[#161b22] dark:text-[#f3f4f6]"
                       >
                         Billetera de {{ res.persona.nombre }}
                       </h1>
-                      <p class="text-[13px] text-[#57606a] dark:text-[#a3abb5]">
+                      <p class="flex items-center gap-1.5 text-[12px] font-medium text-[#57606a] dark:text-[#a3abb5]">
                         @if (res.totalSumas === 0 && res.totalRestas === 0) {
-                          Sin categorías registradas
+                          <span class="h-1.5 w-1.5 rounded-full bg-[#94a3b8]" aria-hidden="true"></span>
+                          <span>Sin categorías registradas</span>
                         } @else if (res.saldoDisponible >= 0) {
-                          Mes equilibrado
+                          <span class="h-1.5 w-1.5 rounded-full bg-[#157f4b] dark:bg-[#38b876]" aria-hidden="true"></span>
+                          <span>Mes equilibrado</span>
                         } @else {
-                          Gastos sobre ingresos
+                          <span class="h-1.5 w-1.5 rounded-full bg-[#c4242a] dark:bg-[#e5566f]" aria-hidden="true"></span>
+                          <span>Gastos sobre ingresos</span>
                         }
                       </p>
                     </div>
@@ -126,44 +114,44 @@ type WalletCarrusel = 'principal' | 'ahorro';
 
                   <div class="flex items-center gap-2.5">
                     <svg
-                      class="hidden h-4 w-4 text-[#94a3b8] dark:text-white/30 sm:block"
+                      class="hidden h-4 w-4 text-[#94a3b8]/70 dark:text-white/25 sm:block"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.8"
+                      stroke-width="1.6"
                       aria-hidden="true"
                     >
                       <path stroke-linecap="round" d="M8.5 14.5a3.5 3.5 0 000-5M12 17a7 7 0 000-10M15.5 19.5a10.5 10.5 0 000-15" />
                     </svg>
 
                     <svg
-                      class="hidden h-7 w-9 text-[#cbd5e1] dark:text-white/25 sm:block"
+                      class="hidden h-6 w-8 text-[#cbd5e1]/80 dark:text-white/20 sm:block"
                       viewBox="0 0 36 26"
                       fill="none"
                       aria-hidden="true"
                     >
-                      <rect x="0.75" y="0.75" width="34.5" height="24.5" rx="5.25" stroke="currentColor" stroke-width="1.5" />
-                      <path d="M12 1v24M24 1v24M1 9h11M24 9h11M1 17h11M24 17h11" stroke="currentColor" stroke-width="1.2" />
+                      <rect x="0.75" y="0.75" width="34.5" height="24.5" rx="5.25" stroke="currentColor" stroke-width="1.4" />
+                      <path d="M12 1v24M24 1v24M1 9h11M24 9h11M1 17h11M24 17h11" stroke="currentColor" stroke-width="1.1" />
                     </svg>
 
                     <span
-                      class="inline-flex items-center gap-1.5 rounded-full border border-[#e6eaf0] dark:border-white/12 bg-[#f8fafc] dark:bg-[#1e2025] px-3 py-1 text-[12px] font-medium text-[#57606a] dark:text-[#a3abb5]"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[#e6eaf0] dark:border-white/12 bg-[#f5f7fa] dark:bg-[#1e2025] px-3 py-1 text-[12px] font-medium text-[#57606a] dark:text-[#a3abb5] transition-[transform,border-color,color,background-color] duration-150 ease-out group-hover:border-[#cfd7e3] dark:group-hover:border-white/25 group-hover:text-[#161b22] dark:group-hover:text-[#f3f4f6] group-active:scale-95"
                       aria-hidden="true"
                     >
-                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                       </svg>
                       <span>Reverso</span>
                     </span>
                   </div>
-                </div>
+                </header>
 
-                <div class="pt-7 pb-3 text-center sm:pt-9 sm:pb-5">
-                  <p class="text-[14px] font-medium text-[#57606a] dark:text-[#a3abb5]">
+                <div class="py-1 text-center">
+                  <p class="text-[13px] font-medium text-[#57606a] dark:text-[#a3abb5]">
                     Dinero disponible al mes
                   </p>
                   <p
-                    class="cifras-tabulares mt-2.5 text-[38px] sm:text-[46px] font-semibold tracking-[-0.03em] leading-none"
+                    class="cifras-tabulares mt-1.5 text-[34px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-none"
                     [class]="
                       res.saldoDisponible >= 0
                         ? 'text-[#161b22] dark:text-[#f3f4f6]'
@@ -173,7 +161,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                     {{ saldoAnimado() | formatoMoneda: saldoAnimado() > 0 }}
                   </p>
 
-                  <p class="mx-auto mt-3.5 max-w-[46ch] text-[14px] leading-relaxed text-[#57606a] dark:text-[#a3abb5]">
+                  <p class="mx-auto mt-2 max-w-[50ch] text-[13px] leading-snug text-[#57606a] dark:text-[#a3abb5]">
                     @if (res.totalSumas === 0 && res.totalRestas === 0) {
                       Agrega tus ingresos y gastos en la pestaña Categorías para ver cuánto te queda libre.
                     } @else if (res.saldoDisponible >= 0) {
@@ -192,72 +180,112 @@ type WalletCarrusel = 'principal' | 'ahorro';
                   </p>
 
                   @if (res.totalSumas > 0 || res.totalRestas > 0) {
-                    <div class="mx-auto mt-6 max-w-lg">
-                      <div
-                        class="flex h-2 w-full overflow-hidden rounded-full bg-[#eef2f7] dark:bg-white/[0.08]"
-                        role="img"
-                        [attr.aria-label]="
-                          'Uso mensual: ' +
-                          porcentajeComprometidoSeguro() +
-                          ' por ciento comprometido y ' +
-                          porcentajeLibreBarra() +
-                          ' por ciento libre'
-                        "
-                      >
-                        @if (res.saldoDisponible >= 0 && res.totalSumas > 0) {
-                          <div
-                            class="h-full bg-[#cbd5e1] dark:bg-white/25"
-                            [style.width.%]="porcentajeGastosRealesBarraAnimada()"
-                          ></div>
-                          @if (res.totalAhorroFijo > 0) {
-                            <div
-                              class="h-full bg-[#1e62ec] dark:bg-[#5a96ff]"
-                              [style.width.%]="porcentajeAhorroBarraAnimada()"
-                            ></div>
-                          }
-                          <div
-                            class="h-full bg-[#157f4b] dark:bg-[#38b876]"
-                            [style.width.%]="porcentajeLibreBarraAnimada()"
-                          ></div>
-                        } @else {
-                          <div class="animar-barra h-full w-full bg-[#c4242a] dark:bg-[#e5566f]"></div>
+                    <div class="mx-auto mt-4 max-w-2xl space-y-2.5">
+                      <div class="cifras-tabulares flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[12.5px]">
+                        <span class="text-[#57606a] dark:text-[#a3abb5]">
+                          Entra
+                          <strong class="ml-1 font-semibold text-[#11663c] dark:text-[#4ade80]">
+                            {{ ocultarGanancias() ? '••••' : (res.totalSumas | formatoMoneda: res.totalSumas > 0) }}
+                          </strong>
+                        </span>
+                        <span class="text-[#57606a] dark:text-[#a3abb5]">
+                          Gastos
+                          <strong class="ml-1 font-semibold text-[#161b22] dark:text-[#f3f4f6]">
+                            @if (ocultarGastos()) {
+                              ••••
+                            } @else if (res.totalGastosReales > 0) {
+                              -{{ res.totalGastosReales | formatoMoneda }}
+                            } @else {
+                              {{ 0 | formatoMoneda }}
+                            }
+                          </strong>
+                        </span>
+                        @if (res.totalAhorroFijo > 0) {
+                          <span class="text-[#57606a] dark:text-[#a3abb5]">
+                            Ahorro fijo
+                            <strong class="ml-1 font-semibold text-[#1e62ec] dark:text-[#7fb1ff]">
+                              {{ ocultarAhorro() ? '••••' : (res.totalAhorroFijo | formatoMoneda) }}
+                            </strong>
+                          </span>
                         }
                       </div>
 
-                      <div class="cifras-tabulares mt-2 flex items-center justify-between gap-2 text-[12px] text-[#57606a] dark:text-[#a3abb5]">
-                        <span>
-                          @if (res.totalSumas > 0) {
-                            {{ porcentajeComprometidoAnimado() }}% comprometido
+                      <div>
+                        <div
+                          class="flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-[#eef2f7] dark:bg-white/[0.08]"
+                          role="img"
+                          [attr.aria-label]="
+                            'Uso mensual: ' +
+                            porcentajeComprometidoSeguro() +
+                            ' por ciento comprometido y ' +
+                            porcentajeLibreBarra() +
+                            ' por ciento libre'
+                          "
+                        >
+                          @if (res.saldoDisponible >= 0 && res.totalSumas > 0) {
+                            @if (porcentajeGastosRealesBarraAnimada() > 0) {
+                              <div
+                                class="h-full rounded-l-full bg-[#94a3b8]/55 dark:bg-white/25"
+                                [style.width.%]="porcentajeGastosRealesBarraAnimada()"
+                              ></div>
+                            }
                             @if (res.totalAhorroFijo > 0) {
-                              · {{ res.porcentajeAhorro }}% ahorro
+                              <div
+                                class="h-full bg-[#1e62ec] dark:bg-[#5a96ff]"
+                                [style.width.%]="porcentajeAhorroBarraAnimada()"
+                              ></div>
+                            }
+                            @if (porcentajeLibreBarraAnimada() > 0) {
+                              <div
+                                class="h-full rounded-r-full bg-[#157f4b] dark:bg-[#38b876]"
+                                [style.width.%]="porcentajeLibreBarraAnimada()"
+                              ></div>
                             }
                           } @else {
-                            Sin ingresos registrados
+                            <div class="animar-barra h-full w-full rounded-full bg-[#c4242a] dark:bg-[#e5566f]"></div>
                           }
-                        </span>
-                        <span>
-                          @if (res.totalSumas > 0 && res.saldoDisponible >= 0) {
-                            {{ porcentajeLibreAnimado() }}% libre
-                          } @else if (res.saldoDisponible < 0) {
-                            Excede ingresos
-                          } @else {
-                            —
-                          }
-                        </span>
+                        </div>
+
+                        <div class="cifras-tabulares mt-1.5 flex items-center justify-between gap-2 text-[11.5px] text-[#57606a] dark:text-[#a3abb5]">
+                          <span class="flex items-center gap-2">
+                            @if (res.totalSumas > 0) {
+                              <span>{{ porcentajeComprometidoAnimado() }}% comprometido</span>
+                              @if (res.totalAhorroFijo > 0) {
+                                <span class="inline-flex items-center gap-1">
+                                  <span class="h-1.5 w-1.5 rounded-full bg-[#1e62ec] dark:bg-[#5a96ff]" aria-hidden="true"></span>
+                                  {{ res.porcentajeAhorro }}% ahorro
+                                </span>
+                              }
+                            } @else {
+                              <span>Sin ingresos registrados</span>
+                            }
+                          </span>
+                          <span class="inline-flex items-center gap-1.5 font-medium">
+                            @if (res.totalSumas > 0 && res.saldoDisponible >= 0) {
+                              <span class="h-1.5 w-1.5 rounded-full bg-[#157f4b] dark:bg-[#38b876]" aria-hidden="true"></span>
+                              <span class="text-[#11663c] dark:text-[#4ade80]">{{ porcentajeLibreAnimado() }}% libre</span>
+                            } @else if (res.saldoDisponible < 0) {
+                              <span class="h-1.5 w-1.5 rounded-full bg-[#c4242a] dark:bg-[#e5566f]" aria-hidden="true"></span>
+                              <span class="text-[#9e1c22] dark:text-[#fca5a5]">Excede ingresos</span>
+                            } @else {
+                              <span>—</span>
+                            }
+                          </span>
+                        </div>
                       </div>
                     </div>
                   }
                 </div>
 
-                <div class="flex items-center justify-between pt-1 text-[11px] font-medium tracking-wide text-[#656d76] dark:text-[#8c95a0]">
-                  <span>CUADRA · CLP</span>
+                <footer class="flex items-center justify-between border-t border-[#e6eaf0] dark:border-white/8 pt-2.5 text-[11.5px] font-medium text-[#656d76] dark:text-[#8c95a0]">
+                  <span>Cuadra · CLP</span>
                   <span>Toca para girar</span>
-                </div>
+                </footer>
               </div>
-            </div>
+            </article>
 
-            <div
-              class="tarjeta-giratoria-cara tarjeta-giratoria-reverso relative rounded-[26px] border border-[#e6eaf0] dark:border-white/10 bg-[#fafbfd] dark:bg-[#141619] hover:border-[#cfd7e3] dark:hover:border-white/20"
+            <article
+              class="tarjeta-giratoria-cara tarjeta-giratoria-reverso group relative rounded-[26px] border border-[#e6eaf0] dark:border-white/10 bg-[#fafbfd] dark:bg-[#141619] transition-[border-color] duration-150 ease-out hover:border-[#cfd7e3] dark:hover:border-white/20"
               [attr.inert]="!walletVolteada() ? '' : null"
             >
               <button
@@ -269,12 +297,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
               ></button>
 
               <div class="pointer-events-none relative z-10 flex h-full flex-col justify-between">
-                <div class="relative overflow-hidden rounded-t-[25px] border-b border-[#e6eaf0] dark:border-white/8 bg-[#eef2f7]/80 dark:bg-[#1e2025] px-6 py-3.5 sm:px-8">
-                  <div
-                    aria-hidden="true"
-                    class="absolute inset-x-0 top-0 h-[2.5px] opacity-85"
-                    [style.background-color]="res.persona.colorIdentidad"
-                  ></div>
+                <header class="rounded-t-[25px] border-b border-[#e6eaf0] dark:border-white/8 bg-[#f5f7fa] dark:bg-[#1e2025] px-5 py-3 sm:px-6">
                   <div class="flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5">
                       <span
@@ -282,29 +305,26 @@ type WalletCarrusel = 'principal' | 'ahorro';
                         [style.background-color]="res.persona.colorIdentidad"
                         aria-hidden="true"
                       ></span>
-                      <span class="text-[12.5px] font-semibold tracking-tight text-[#161b22] dark:text-[#f3f4f6]">
+                      <span class="text-[13px] font-semibold tracking-tight text-[#161b22] dark:text-[#f3f4f6]">
                         Detalle de tarjeta · {{ res.persona.nombre }}
                       </span>
                     </div>
 
                     <span
-                      class="inline-flex items-center gap-1.5 rounded-full border border-[#d3d9e2] dark:border-white/12 bg-white dark:bg-[#16171a] px-3 py-1 text-[12px] font-medium text-[#161b22] dark:text-[#f3f4f6]"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[#d3d9e2] dark:border-white/12 bg-white dark:bg-[#16171a] px-3 py-1 text-[12px] font-medium text-[#161b22] dark:text-[#f3f4f6] transition-[transform,border-color,background-color] duration-150 ease-out group-hover:border-[#94a3b8] dark:group-hover:border-white/25 group-active:scale-95"
                       aria-hidden="true"
                     >
-                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                       </svg>
                       <span>Frente</span>
                     </span>
                   </div>
-                </div>
+                </header>
 
-                <div class="flex flex-1 flex-col justify-between gap-4 p-6 sm:px-8 sm:py-5">
-                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <div class="relative flex flex-col justify-between rounded-[18px] border border-[#157f4b]/22 bg-white dark:border-[#38b876]/25 dark:bg-[#1a1c21] p-4">
-                      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden rounded-[17px]">
-                        <div class="h-[3px] w-full bg-[#157f4b] dark:bg-[#38b876]"></div>
-                      </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-5 sm:px-6 sm:py-4">
+                  <div class="grid grid-cols-1 divide-y divide-[#e6eaf0] dark:divide-white/8 rounded-[16px] border border-[#e6eaf0] dark:border-white/10 bg-white dark:bg-[#16171a] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                    <div class="flex flex-col justify-between p-3.5 sm:p-4">
                       <div>
                         <div class="flex items-center justify-between gap-2">
                           <div class="flex items-center gap-1.5">
@@ -322,7 +342,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                             />
                           </div>
                         </div>
-                        <p class="cifras-tabulares mt-1.5 text-[21px] font-semibold tracking-tight text-[#11663c] dark:text-[#4ade80]">
+                        <p class="cifras-tabulares mt-1 text-[20px] font-semibold tracking-tight text-[#11663c] dark:text-[#4ade80]">
                           {{ ocultarGanancias() ? '••••••' : (res.totalSumas | formatoMoneda: res.totalSumas > 0) }}
                         </p>
                         <p class="cifras-tabulares mt-0.5 text-[11px] text-[#57606a] dark:text-[#a3abb5]">
@@ -333,7 +353,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                         </p>
                       </div>
 
-                      <div class="mt-3 border-t border-[#e6eaf0] dark:border-white/8 pt-2.5">
+                      <div class="mt-2.5 border-t border-[#e6eaf0] dark:border-white/8 pt-2.5">
                         @if (res.distribucionSumas.length === 0) {
                           <p class="text-[11.5px] text-[#57606a] dark:text-[#a3abb5]">
                             Sin fuentes activas.
@@ -353,7 +373,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                             }
                           </ul>
                           @if (res.distribucionSumas.length > 2) {
-                            <p class="mt-1 text-[10.5px] text-[#57606a] dark:text-[#a3abb5]">
+                            <p class="mt-1 text-[10.5px] text-[#656d76] dark:text-[#8c95a0]">
                               +{{ res.distribucionSumas.length - 2 }} más
                             </p>
                           }
@@ -361,15 +381,12 @@ type WalletCarrusel = 'principal' | 'ahorro';
                       </div>
                     </div>
 
-                    <div class="relative flex flex-col justify-between rounded-[18px] border border-[#c4242a]/22 bg-white dark:border-[#e5566f]/25 dark:bg-[#1a1c21] p-4">
-                      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden rounded-[17px]">
-                        <div class="h-[3px] w-full bg-[#c4242a] dark:bg-[#e5566f]"></div>
-                      </div>
+                    <div class="flex flex-col justify-between p-3.5 sm:p-4">
                       <div>
                         <div class="flex items-center justify-between gap-2">
                           <div class="flex items-center gap-1.5">
-                            <span class="h-2 w-2 rounded-full bg-[#c4242a] dark:bg-[#fca5a5]" aria-hidden="true"></span>
-                            <p class="text-[12.5px] font-semibold text-[#9e1c22] dark:text-[#fca5a5]">
+                            <span class="h-2 w-2 rounded-full bg-[#64748b] dark:bg-[#94a3b8]" aria-hidden="true"></span>
+                            <p class="text-[12.5px] font-semibold text-[#161b22] dark:text-[#f3f4f6]">
                               Gastos reales
                             </p>
                           </div>
@@ -377,12 +394,12 @@ type WalletCarrusel = 'principal' | 'ahorro';
                             <app-boton-ocultar-montos
                               [oculto]="ocultarGastos()"
                               etiqueta="Ocultar montos de gastos"
-                              tono="alerta"
+                              tono="neutro"
                               (alternar)="servicioPresupuesto.alternarOcultarGastos()"
                             />
                           </div>
                         </div>
-                        <p class="cifras-tabulares mt-1.5 text-[21px] font-semibold tracking-tight text-[#9e1c22] dark:text-[#fca5a5]">
+                        <p class="cifras-tabulares mt-1 text-[20px] font-semibold tracking-tight text-[#161b22] dark:text-[#f3f4f6]">
                           @if (ocultarGastos()) {
                             ••••••
                           } @else if (res.totalGastosReales > 0) {
@@ -397,7 +414,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                         </p>
                       </div>
 
-                      <div class="mt-3 border-t border-[#e6eaf0] dark:border-white/8 pt-2.5">
+                      <div class="mt-2.5 border-t border-[#e6eaf0] dark:border-white/8 pt-2.5">
                         @if (res.desgloseGastosReales.length === 0) {
                           <p class="text-[11.5px] text-[#57606a] dark:text-[#a3abb5]">
                             Sin gastos activos.
@@ -410,7 +427,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                                   <span class="h-1.5 w-1.5 shrink-0 rounded-full" [style.background-color]="item.color" aria-hidden="true"></span>
                                   <span class="truncate font-medium text-[#161b22] dark:text-[#f3f4f6]">{{ item.nombre }}</span>
                                 </span>
-                                <span class="cifras-tabulares shrink-0 font-semibold text-[#9e1c22] dark:text-[#fca5a5]">
+                                <span class="cifras-tabulares shrink-0 font-semibold text-[#161b22] dark:text-[#f3f4f6]">
                                   {{ ocultarGastos() ? '••••' : '-' + (item.monto | formatoMoneda) }}
                                   <span class="ml-0.5 font-normal text-[#57606a] dark:text-[#a3abb5]">{{ item.porcentajeGanancias }}%</span>
                                 </span>
@@ -418,7 +435,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                             }
                           </ul>
                           @if (res.desgloseGastosReales.length > 2) {
-                            <p class="mt-1 text-[10.5px] text-[#57606a] dark:text-[#a3abb5]">
+                            <p class="mt-1 text-[10.5px] text-[#656d76] dark:text-[#8c95a0]">
                               +{{ res.desgloseGastosReales.length - 2 }} más
                             </p>
                           }
@@ -426,10 +443,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                       </div>
                     </div>
 
-                    <div class="relative flex flex-col justify-between rounded-[18px] border border-[#1e62ec]/22 bg-white dark:border-[#5a96ff]/25 dark:bg-[#1a1c21] p-4">
-                      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden rounded-[17px]">
-                        <div class="h-[3px] w-full bg-[#1e62ec] dark:bg-[#5a96ff]"></div>
-                      </div>
+                    <div class="flex flex-col justify-between p-3.5 sm:p-4">
                       <div>
                         <div class="flex items-center justify-between gap-2">
                           <div class="flex items-center gap-1.5">
@@ -447,7 +461,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                             />
                           </div>
                         </div>
-                        <p class="cifras-tabulares mt-1.5 text-[21px] font-semibold tracking-tight text-[#1e62ec] dark:text-[#7fb1ff]">
+                        <p class="cifras-tabulares mt-1 text-[20px] font-semibold tracking-tight text-[#1e62ec] dark:text-[#7fb1ff]">
                           {{ ocultarAhorro() ? '••••••' : (res.totalAhorroFijo | formatoMoneda) }}
                         </p>
                         <p class="cifras-tabulares mt-0.5 text-[11px] text-[#57606a] dark:text-[#a3abb5]">
@@ -460,7 +474,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                         </p>
                       </div>
 
-                      <div class="mt-3 border-t border-[#e6eaf0] dark:border-white/8 pt-2.5">
+                      <div class="mt-2.5 border-t border-[#e6eaf0] dark:border-white/8 pt-2.5">
                         @if (res.desgloseAhorroFijo.length === 0) {
                           <p class="text-[11.5px] text-[#57606a] dark:text-[#a3abb5]">
                             Sin ahorro fijo activo.
@@ -481,7 +495,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                             }
                           </ul>
                           @if (res.desgloseAhorroFijo.length > 2) {
-                            <p class="mt-1 text-[10.5px] text-[#57606a] dark:text-[#a3abb5]">
+                            <p class="mt-1 text-[10.5px] text-[#656d76] dark:text-[#8c95a0]">
                               +{{ res.desgloseAhorroFijo.length - 2 }} más
                             </p>
                           }
@@ -490,7 +504,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                     </div>
                   </div>
 
-                  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#e6eaf0] dark:border-white/8 pt-3 text-[12px] text-[#57606a] dark:text-[#a3abb5]">
+                  <footer class="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#57606a] dark:text-[#a3abb5]">
                     <span class="cifras-tabulares">
                       Saldo libre:
                       <strong class="font-semibold text-[#161b22] dark:text-[#f3f4f6]">
@@ -502,11 +516,11 @@ type WalletCarrusel = 'principal' | 'ahorro';
                       </strong>
                       ({{ res.porcentajeLibre }}% de tus ingresos)
                     </span>
-                    <span class="text-[11px] font-medium">Toca para volver</span>
-                  </div>
+                    <span class="text-[11px] font-medium text-[#656d76] dark:text-[#8c95a0]">Toca para volver</span>
+                  </footer>
                 </div>
               </div>
-            </div>
+            </article>
           </div>
         </section>
             </div>
@@ -523,7 +537,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                   type="button"
                   (click)="seleccionarWallet('ahorro')"
                   aria-label="Mostrar Mi ahorro acumulado"
-                  class="absolute inset-0 z-30 cursor-pointer rounded-[24px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
+                  class="absolute inset-0 z-30 cursor-pointer rounded-[26px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
                 ></button>
               }
         <section
@@ -535,8 +549,8 @@ type WalletCarrusel = 'principal' | 'ahorro';
             class="tarjeta-giratoria-cuerpo h-full"
             [class.esta-volteada]="ahorroAcumuladoVolteado()"
           >
-            <div
-              class="tarjeta-giratoria-cara tarjeta-giratoria-frente relative rounded-[24px] border border-[#e6eaf0] bg-white dark:border-white/10 dark:bg-[#16171a] p-6 hover:border-[#cfd7e3] dark:hover:border-white/20"
+            <article
+              class="tarjeta-giratoria-cara tarjeta-giratoria-frente group relative rounded-[26px] border border-[#e6eaf0] bg-white dark:border-white/10 dark:bg-[#16171a] p-5 sm:p-6 transition-[border-color] duration-150 ease-out hover:border-[#cfd7e3] dark:hover:border-white/20"
               [attr.inert]="ahorroAcumuladoVolteado() ? '' : null"
             >
               <button
@@ -544,103 +558,95 @@ type WalletCarrusel = 'principal' | 'ahorro';
                 (click)="alternarAhorroAcumuladoVolteado()"
                 aria-label="Ver reverso de ahorro acumulado con cuentas y ahorros considerados"
                 [attr.aria-pressed]="ahorroAcumuladoVolteado()"
-                class="absolute inset-0 z-0 cursor-pointer rounded-[24px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1e62ec]"
+                class="absolute inset-0 z-0 cursor-pointer rounded-[26px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1e62ec]"
               ></button>
 
-              <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden rounded-[23px]">
-                <div class="h-[3px] w-full bg-[#1e62ec] dark:bg-[#5a96ff]"></div>
-                <svg
-                  class="absolute -bottom-10 -right-8 h-56 w-56 text-[#1e62ec]/[0.06] dark:text-[#5a96ff]/[0.10]"
-                  viewBox="0 0 200 200"
-                  fill="none"
-                >
-                  <circle cx="148" cy="148" r="92" stroke="currentColor" stroke-width="1.3" />
-                  <circle cx="148" cy="148" r="64" stroke="currentColor" stroke-width="1.3" />
-                </svg>
-              </div>
-
-              <div class="pointer-events-none relative z-10 flex h-full flex-col justify-between gap-5">
-                <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="pointer-events-none relative z-10 flex h-full flex-col justify-between gap-4">
+                <header class="flex flex-wrap items-center justify-between gap-3">
                   <div class="flex items-center gap-3">
                     <span
-                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[#1e62ec]/20 bg-[#f4f8ff] text-[#1e62ec] dark:border-[#5a96ff]/25 dark:bg-[#1e2536] dark:text-[#7fb1ff]"
+                      class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e8f0fe] text-[12.5px] font-semibold text-[#0c3b9c] dark:bg-[#1e2536] dark:text-[#7fb1ff]"
                       aria-hidden="true"
                     >
-                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5h18M7 15h4m-6 4h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                      </svg>
+                      {{ res.persona.iniciales }}
                     </span>
                     <div>
                       <h2
                         id="titulo-ahorro-dashboard"
-                        class="text-[16.5px] font-semibold tracking-tight text-[#161b22] dark:text-[#f3f4f6]"
+                        class="text-[17px] sm:text-[18.5px] font-semibold tracking-[-0.015em] text-[#161b22] dark:text-[#f3f4f6]"
                       >
                         Mi ahorro acumulado
                       </h2>
-                      <p class="text-[12px] text-[#57606a] dark:text-[#a3abb5]">
-                        {{ cuentasAhorro().length }} {{ cuentasAhorro().length === 1 ? 'cuenta guardada' : 'cuentas guardadas' }} · Solo lectura
+                      <p class="flex items-center gap-1.5 text-[12px] font-medium text-[#57606a] dark:text-[#a3abb5]">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#1e62ec] dark:bg-[#5a96ff]" aria-hidden="true"></span>
+                        <span>{{ cuentasAhorro().length }} {{ cuentasAhorro().length === 1 ? 'cuenta guardada' : 'cuentas guardadas' }} · Solo lectura</span>
                       </p>
                     </div>
                   </div>
 
                   <div class="flex items-center gap-2.5">
                     <svg
-                      class="hidden h-4 w-4 text-[#1e62ec]/45 dark:text-[#5a96ff]/45 sm:block"
+                      class="hidden h-4 w-4 text-[#94a3b8]/70 dark:text-white/25 sm:block"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.8"
+                      stroke-width="1.6"
                       aria-hidden="true"
                     >
                       <path stroke-linecap="round" d="M8.5 14.5a3.5 3.5 0 000-5M12 17a7 7 0 000-10M15.5 19.5a10.5 10.5 0 000-15" />
                     </svg>
 
                     <svg
-                      class="hidden h-7 w-9 text-[#1e62ec]/35 dark:text-[#5a96ff]/35 sm:block"
+                      class="hidden h-6 w-8 text-[#cbd5e1]/80 dark:text-white/20 sm:block"
                       viewBox="0 0 36 26"
                       fill="none"
                       aria-hidden="true"
                     >
-                      <rect x="0.75" y="0.75" width="34.5" height="24.5" rx="5.25" stroke="currentColor" stroke-width="1.5" />
-                      <path d="M12 1v24M24 1v24M1 9h11M24 9h11M1 17h11M24 17h11" stroke="currentColor" stroke-width="1.2" />
+                      <rect x="0.75" y="0.75" width="34.5" height="24.5" rx="5.25" stroke="currentColor" stroke-width="1.4" />
+                      <path d="M12 1v24M24 1v24M1 9h11M24 9h11M1 17h11M24 17h11" stroke="currentColor" stroke-width="1.1" />
                     </svg>
 
                     <span
-                      class="inline-flex items-center gap-1.5 rounded-full border border-[#e6eaf0] dark:border-white/12 bg-[#f8fafc] dark:bg-[#1e2025] px-3 py-1 text-[12px] font-medium text-[#57606a] dark:text-[#a3abb5]"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[#e6eaf0] dark:border-white/12 bg-[#f5f7fa] dark:bg-[#1e2025] px-3 py-1 text-[12px] font-medium text-[#57606a] dark:text-[#a3abb5] transition-[transform,border-color,color,background-color] duration-150 ease-out group-hover:border-[#cfd7e3] dark:group-hover:border-white/25 group-hover:text-[#161b22] dark:group-hover:text-[#f3f4f6] group-active:scale-95"
                       aria-hidden="true"
                     >
-                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                       </svg>
                       <span>Reverso</span>
                     </span>
                   </div>
-                </div>
+                </header>
 
                 <div class="grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
                   <div class="sm:col-span-6">
-                    <p class="text-[12.5px] font-medium text-[#57606a] dark:text-[#a3abb5]">
+                    <p class="text-[13px] font-medium text-[#57606a] dark:text-[#a3abb5]">
                       Saldo total guardado
                     </p>
-                    <p class="cifras-tabulares mt-1 text-[32px] sm:text-[36px] font-semibold tracking-tight text-[#161b22] dark:text-[#f3f4f6] leading-tight">
+                    <p class="cifras-tabulares mt-1.5 text-[32px] sm:text-[38px] font-semibold tracking-[-0.03em] text-[#161b22] dark:text-[#f3f4f6] leading-none">
                       {{ ocultarAhorro() ? '••••••' : (totalAhorroCuentas() | formatoMoneda) }}
                     </p>
                     @if (totalInteresCuentas() > 0) {
-                      <p class="cifras-tabulares mt-1 text-[12.5px] font-medium text-[#11663c] dark:text-[#4ade80]">
+                      <p class="cifras-tabulares mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#e6f7ee] dark:bg-[#38b876]/14 px-2.5 py-0.5 text-[12px] font-medium text-[#11663c] dark:text-[#4ade80]">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#157f4b] dark:bg-[#38b876]" aria-hidden="true"></span>
                         Genera {{ ocultarGanancias() || ocultarAhorro() ? '••••' : '+' + (totalInteresCuentas() | formatoMoneda) }}/mes en rendimiento
+                      </p>
+                    } @else {
+                      <p class="mt-2 text-[12.5px] text-[#57606a] dark:text-[#a3abb5]">
+                        Suma de tus cuentas de ahorro registradas.
                       </p>
                     }
                   </div>
 
                   @if (ahorroAcumulado(); as proyAcum) {
-                    <div class="relative rounded-[16px] border border-[#e6eaf0] dark:border-white/10 bg-[#fafbfd] dark:bg-[#1b1e24] px-4 py-3.5 sm:col-span-6">
+                    <div class="rounded-[16px] bg-[#f5f7fa] dark:bg-[#1e2025] p-4 sm:col-span-6">
                       <div class="flex items-center gap-1.5">
                         <span class="h-2 w-2 rounded-full bg-[#1e62ec] dark:bg-[#5a96ff]" aria-hidden="true"></span>
-                        <p class="text-[12.5px] font-medium text-[#1e62ec] dark:text-[#7fb1ff]">
-                          Con tu ahorro fijo mensual, en 12 meses alcanzarías
+                        <p class="text-[12px] font-medium text-[#1e62ec] dark:text-[#7fb1ff]">
+                          Proyección a 12 meses
                         </p>
                       </div>
-                      <p class="cifras-tabulares mt-1 text-[24px] font-semibold tracking-tight text-[#161b22] dark:text-[#f3f4f6] leading-tight">
+                      <p class="cifras-tabulares mt-1 text-[24px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#161b22] dark:text-[#f3f4f6] leading-tight">
                         {{ ocultarAhorro() ? '••••••' : (proyAcum.totalEn12Meses | formatoMoneda) }}
                       </p>
                       <p class="cifras-tabulares mt-1 text-[11.5px] text-[#57606a] dark:text-[#a3abb5]">
@@ -654,15 +660,15 @@ type WalletCarrusel = 'principal' | 'ahorro';
                   }
                 </div>
 
-                <div class="flex items-center justify-between text-[11px] font-medium tracking-wide text-[#656d76] dark:text-[#8c95a0]">
-                  <span>CUADRA · PATRIMONIO</span>
+                <footer class="flex items-center justify-between border-t border-[#e6eaf0] dark:border-white/8 pt-2.5 text-[11.5px] font-medium text-[#656d76] dark:text-[#8c95a0]">
+                  <span>Cuadra · Patrimonio</span>
                   <span>Toca para girar</span>
-                </div>
+                </footer>
               </div>
-            </div>
+            </article>
 
-            <div
-              class="tarjeta-giratoria-cara tarjeta-giratoria-reverso relative rounded-[24px] border border-[#e6eaf0] bg-[#fafbfd] dark:border-white/10 dark:bg-[#141619] hover:border-[#cfd7e3] dark:hover:border-white/20"
+            <article
+              class="tarjeta-giratoria-cara tarjeta-giratoria-reverso group relative rounded-[26px] border border-[#e6eaf0] bg-[#fafbfd] dark:border-white/10 dark:bg-[#141619] transition-[border-color] duration-150 ease-out hover:border-[#cfd7e3] dark:hover:border-white/20"
               [attr.inert]="!ahorroAcumuladoVolteado() ? '' : null"
             >
               <button
@@ -670,32 +676,31 @@ type WalletCarrusel = 'principal' | 'ahorro';
                 (click)="alternarAhorroAcumuladoVolteado()"
                 aria-label="Volver al frente de ahorro acumulado"
                 [attr.aria-pressed]="ahorroAcumuladoVolteado()"
-                class="absolute inset-0 z-0 cursor-pointer rounded-[24px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1e62ec]"
+                class="absolute inset-0 z-0 cursor-pointer rounded-[26px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1e62ec]"
               ></button>
 
               <div class="pointer-events-none relative z-10 flex h-full flex-col justify-between">
-                <div class="relative overflow-hidden rounded-t-[23px] border-b border-[#e6eaf0] dark:border-white/8 bg-[#eef2f7]/80 dark:bg-[#1e2025] px-6 py-3">
-                  <div aria-hidden="true" class="absolute inset-x-0 top-0 h-[2.5px] bg-[#1e62ec] dark:bg-[#5a96ff]"></div>
+                <header class="rounded-t-[25px] border-b border-[#e6eaf0] dark:border-white/8 bg-[#f5f7fa] dark:bg-[#1e2025] px-5 py-3 sm:px-6">
                   <div class="flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2.5">
                       <span class="h-2.5 w-2.5 rounded-full bg-[#1e62ec] dark:bg-[#5a96ff]" aria-hidden="true"></span>
-                      <span class="text-[12.5px] font-semibold tracking-tight text-[#161b22] dark:text-[#f3f4f6]">
+                      <span class="text-[13px] font-semibold tracking-tight text-[#161b22] dark:text-[#f3f4f6]">
                         Detalle de ahorro acumulado · Solo lectura
                       </span>
                     </div>
                     <span
-                      class="inline-flex items-center gap-1.5 rounded-full border border-[#d3d9e2] dark:border-white/12 bg-white dark:bg-[#16171a] px-3 py-1 text-[12px] font-medium text-[#161b22] dark:text-[#f3f4f6]"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[#d3d9e2] dark:border-white/12 bg-white dark:bg-[#16171a] px-3 py-1 text-[12px] font-medium text-[#161b22] dark:text-[#f3f4f6] transition-[transform,border-color,background-color] duration-150 ease-out group-hover:border-[#94a3b8] dark:group-hover:border-white/25 group-active:scale-95"
                       aria-hidden="true"
                     >
-                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                       </svg>
                       <span>Frente</span>
                     </span>
                   </div>
-                </div>
+                </header>
 
-                <div class="grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
+                <div class="grid flex-1 grid-cols-1 gap-4 p-5 sm:grid-cols-2 sm:px-6 sm:py-4">
                   <div>
                     <p class="text-[12px] font-medium text-[#57606a] dark:text-[#a3abb5]">
                       Cuentas guardadas ({{ ocultarAhorro() ? '••••••' : (totalAhorroCuentas() | formatoMoneda) }})
@@ -705,10 +710,10 @@ type WalletCarrusel = 'principal' | 'ahorro';
                         Sin cuentas registradas todavía.
                       </p>
                     } @else {
-                      <ul class="mt-2 space-y-1.5">
+                      <ul class="mt-2 divide-y divide-[#e6eaf0] dark:divide-white/8 rounded-[14px] border border-[#e6eaf0] dark:border-white/10 bg-white dark:bg-[#16171a]">
                         @for (cuenta of primerosElementos(cuentasAhorro(), 3); track cuenta.id) {
                           @let interesCuenta = servicioPresupuesto.calcularRendimientoMensualCuenta(cuenta);
-                          <li class="flex items-center justify-between gap-2 rounded-[12px] border border-[#e6eaf0] dark:border-white/10 bg-white dark:bg-[#1a1c21] px-3 py-2 text-[12.5px]">
+                          <li class="flex items-center justify-between gap-3 px-3 py-2 text-[12px]">
                             <div class="min-w-0">
                               <span class="block truncate font-medium text-[#161b22] dark:text-[#f3f4f6]">
                                 {{ cuenta.nombre }}
@@ -726,7 +731,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                         }
                       </ul>
                       @if (cuentasAhorro().length > 3) {
-                        <p class="mt-1 text-[11px] text-[#57606a] dark:text-[#a3abb5]">
+                        <p class="mt-1 text-[11px] text-[#656d76] dark:text-[#8c95a0]">
                           +{{ cuentasAhorro().length - 3 }} más
                         </p>
                       }
@@ -745,7 +750,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
                       } @else {
                         <div class="mt-2 flex flex-wrap gap-1.5">
                           @for (catInc of proyAcum.categoriasIncluidas; track catInc.id) {
-                            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#e6eaf0] dark:border-white/10 bg-white dark:bg-[#1a1c21] px-2.5 py-1 text-[12px]">
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#e6eaf0] dark:border-white/10 bg-white dark:bg-[#16171a] px-2.5 py-1 text-[12px]">
                               <span class="h-2 w-2 rounded-full" [style.background-color]="catInc.color" aria-hidden="true"></span>
                               <span class="font-medium text-[#161b22] dark:text-[#f3f4f6]">{{ catInc.nombre }}</span>
                               <span class="cifras-tabulares text-[#57606a] dark:text-[#a3abb5]">
@@ -759,12 +764,12 @@ type WalletCarrusel = 'principal' | 'ahorro';
                   }
                 </div>
 
-                <div class="flex items-center justify-between px-6 pb-4 text-[11px] font-medium text-[#656d76] dark:text-[#8c95a0]">
+                <footer class="flex items-center justify-between px-5 pb-3.5 sm:px-6 text-[11px] font-medium text-[#656d76] dark:text-[#8c95a0]">
                   <span>Editable desde Categorías</span>
                   <span>Toca para volver</span>
-                </div>
+                </footer>
               </div>
-            </div>
+            </article>
           </div>
         </section>
             </div>
@@ -1167,7 +1172,7 @@ type WalletCarrusel = 'principal' | 'ahorro';
               [ngModel]="nombrePrimerPerfil()"
               (ngModelChange)="nombrePrimerPerfil.set($event)"
               (blur)="tocadoPrimerPerfil.set(true)"
-              placeholder="Ej. Javier, Mi presupuesto, Hogar"
+              placeholder="Ej. Mi presupuesto, Personal, Hogar"
               [attr.aria-invalid]="mostrarErrorPrimerPerfil() ? 'true' : null"
               class="mt-2 min-h-[46px] w-full rounded-[14px] border border-[#d3d9e2] dark:border-white/15 bg-white dark:bg-[#1e2025] px-3.5 text-[16px] text-[#161b22] dark:text-[#f3f4f6] placeholder:text-[#656d76] dark:placeholder:text-[#8c95a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
             />
