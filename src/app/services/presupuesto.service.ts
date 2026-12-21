@@ -4,6 +4,7 @@ import {
   AhorroAcumuladoProyectado,
   CategoriaPresupuesto,
   ClasificacionCategoria,
+  ContextoFinancieroPersona,
   CuentaAhorro,
   ElementoDistribucion,
   EstadoPresupuesto,
@@ -15,10 +16,17 @@ import {
   TipoCategoria,
 } from '../models/presupuesto.model';
 import { NotificacionGlobalService, TipoNotificacion } from './notificacion-global.service';
+import { GeminiIaService } from './gemini-ia.service';
 import { generarColorRgbAleatorio } from '../shared/utilidades/colores-rgb';
 
 const CLAVE_PRESUPUESTO_STORAGE = 'cuadra-presupuesto-mensual-v1';
 const CLAVE_PRIVACIDAD_STORAGE = 'cuadra-privacidad-montos-v1';
+
+export interface CambioClasificacionCategoria {
+  categoriaId: string;
+  tipo: TipoCategoria;
+  clasificacion: ClasificacionCategoria;
+}
 
 export const COLORES_CATEGORIA_SUGERIDOS: string[] = [
   '#16a34a',
@@ -116,6 +124,51 @@ export const PLANTILLAS_CATEGORIAS_FIJAS: PlantillaCategoriaFija[] = [
     descripcion: 'Membresías, aplicaciones y servicios digitales recurrentes.',
   },
   {
+    clave: 'compromisos',
+    etiqueta: 'Compromisos y aportes',
+    nombreSugerido: 'Compromiso mensual',
+    tipo: 'resta',
+    esAhorro: false,
+    colorSugerido: '#db2777',
+    descripcion: 'Pagos acordados a personas, familia, pensión o aportes fijos.',
+  },
+  {
+    clave: 'deudas_cuotas',
+    etiqueta: 'Deudas y cuotas',
+    nombreSugerido: 'Cuota o crédito',
+    tipo: 'resta',
+    esAhorro: false,
+    colorSugerido: '#dc2626',
+    descripcion: 'Tarjetas de crédito, préstamos o compras en cuotas mensuales.',
+  },
+  {
+    clave: 'salud_seguros',
+    etiqueta: 'Salud y seguros',
+    nombreSugerido: 'Salud o seguro',
+    tipo: 'resta',
+    esAhorro: false,
+    colorSugerido: '#059669',
+    descripcion: 'Plan de salud, medicamentos, consultas o seguros personales.',
+  },
+  {
+    clave: 'educacion',
+    etiqueta: 'Educación',
+    nombreSugerido: 'Estudios o cursos',
+    tipo: 'resta',
+    esAhorro: false,
+    colorSugerido: '#7c3aed',
+    descripcion: 'Universidad, cursos, colegiatura o formación continua.',
+  },
+  {
+    clave: 'gustos_ocio',
+    etiqueta: 'Gustos y ocio',
+    nombreSugerido: 'Gustos y salidas',
+    tipo: 'resta',
+    esAhorro: false,
+    colorSugerido: '#d97706',
+    descripcion: 'Salidas, restaurantes, entretenimiento o compras personales.',
+  },
+  {
     clave: 'otro_gasto',
     etiqueta: 'Otro gasto fijo',
     nombreSugerido: '',
@@ -138,6 +191,7 @@ const COLORES_IDENTIDAD_PERSONAS: string[] = [
 @Injectable({ providedIn: 'root' })
 export class PresupuestoService {
   private readonly notificacion = inject(NotificacionGlobalService);
+  private readonly servicioGemini = inject(GeminiIaService);
   private readonly estado = signal<EstadoPresupuesto>(this.cargarEstadoInicial());
   private readonly privacidadInicial = this.leerPrivacidadInicial();
 
@@ -298,6 +352,53 @@ export class PresupuestoService {
     ) {
       return 'servicios_basicos';
     }
+    if (
+      texto.includes('deuda') ||
+      texto.includes('cuota') ||
+      texto.includes('crédito') ||
+      texto.includes('credito') ||
+      texto.includes('tarjeta') ||
+      texto.includes('préstamo') ||
+      texto.includes('prestamo')
+    ) {
+      return 'deudas_cuotas';
+    }
+    if (
+      texto.includes('salud') ||
+      texto.includes('isapre') ||
+      texto.includes('fonasa') ||
+      texto.includes('seguro') ||
+      texto.includes('médic') ||
+      texto.includes('medic')
+    ) {
+      return 'salud_seguros';
+    }
+    if (
+      texto.includes('educa') ||
+      texto.includes('universidad') ||
+      texto.includes('curso') ||
+      texto.includes('colegio') ||
+      texto.includes('instituto')
+    ) {
+      return 'educacion';
+    }
+    if (
+      texto.includes('gusto') ||
+      texto.includes('ocio') ||
+      texto.includes('salida') ||
+      texto.includes('entreten') ||
+      texto.includes('restauran')
+    ) {
+      return 'gustos_ocio';
+    }
+    if (
+      texto.includes('compromiso') ||
+      texto.includes('pensión') ||
+      texto.includes('pension') ||
+      texto.includes('aporte')
+    ) {
+      return 'compromisos';
+    }
 
     return 'otro_gasto';
   }
@@ -347,7 +448,11 @@ export class PresupuestoService {
     );
   }
 
-  agregarPersona(nombre: string, edad?: number): Observable<boolean> {
+  agregarPersona(
+    nombre: string,
+    edad?: number,
+    contexto?: ContextoFinancieroPersona,
+  ): Observable<boolean> {
     return this.ejecutarMutacion(
       (actual) => {
         const limpio = nombre.trim();
@@ -364,6 +469,8 @@ export class PresupuestoService {
           edadValidada = redondeada;
         }
 
+        const contextoLimpio = this.normalizarContextoPersona(contexto);
+
         const nuevaPersona: PersonaPresupuesto = {
           id: this.generarId('per'),
           nombre: limpio,
@@ -373,6 +480,7 @@ export class PresupuestoService {
             COLORES_IDENTIDAD_PERSONAS[
               actual.personas.length % COLORES_IDENTIDAD_PERSONAS.length
             ],
+          ...contextoLimpio,
         };
 
         return {
@@ -388,7 +496,7 @@ export class PresupuestoService {
 
   actualizarPersona(
     personaId: string,
-    cambios: { nombre: string; edad?: number },
+    cambios: { nombre: string; edad?: number } & ContextoFinancieroPersona,
   ): Observable<boolean> {
     return this.ejecutarMutacion(
       (actual) => {
@@ -406,6 +514,8 @@ export class PresupuestoService {
           edadValidada = redondeada;
         }
 
+        const contextoLimpio = this.normalizarContextoPersona(cambios);
+
         return {
           ...actual,
           personas: actual.personas.map((p) =>
@@ -415,6 +525,10 @@ export class PresupuestoService {
                   nombre: limpio,
                   edad: edadValidada !== undefined ? edadValidada : p.edad,
                   iniciales: this.obtenerIniciales(limpio),
+                  situacionVivienda: contextoLimpio.situacionVivienda,
+                  objetivoPrincipal: contextoLimpio.objetivoPrincipal,
+                  perfilRiesgo: contextoLimpio.perfilRiesgo,
+                  contextoPersonal: contextoLimpio.contextoPersonal,
                 }
               : p,
           ),
@@ -424,6 +538,22 @@ export class PresupuestoService {
       `Se guardaron los datos de ${cambios.nombre.trim()}.`,
       'exito',
     );
+  }
+
+  private normalizarContextoPersona(
+    contexto?: ContextoFinancieroPersona,
+  ): ContextoFinancieroPersona {
+    if (!contexto) return {};
+    const situacionVivienda = contexto.situacionVivienda?.trim() || undefined;
+    const objetivoPrincipal = contexto.objetivoPrincipal?.trim() || undefined;
+    const perfilRiesgo = contexto.perfilRiesgo || undefined;
+    const contextoPersonal = contexto.contextoPersonal?.trim() || undefined;
+    return {
+      ...(situacionVivienda ? { situacionVivienda } : {}),
+      ...(objetivoPrincipal ? { objetivoPrincipal } : {}),
+      ...(perfilRiesgo ? { perfilRiesgo } : {}),
+      ...(contextoPersonal ? { contextoPersonal } : {}),
+    };
   }
 
   eliminarPersona(personaId: string): Observable<boolean> {
@@ -538,6 +668,35 @@ export class PresupuestoService {
       tituloToast,
       undefined,
       tipoToast,
+    );
+  }
+
+  reclasificarCategoriasMasivo(
+    cambios: CambioClasificacionCategoria[],
+  ): Observable<boolean> {
+    if (cambios.length === 0) {
+      return of(false);
+    }
+
+    const mapaCambios = new Map(cambios.map((c) => [c.categoriaId, c]));
+    const cantidad = mapaCambios.size;
+
+    return this.ejecutarMutacion(
+      (actual) => ({
+        ...actual,
+        categorias: actual.categorias.map((cat) => {
+          const cambio = mapaCambios.get(cat.id);
+          if (!cambio) return cat;
+          return {
+            ...cat,
+            tipo: cambio.tipo,
+            clasificacion: cambio.clasificacion,
+          };
+        }),
+      }),
+      'Categorías recatalogadas',
+      `Se actualizaron ${cantidad} ${cantidad === 1 ? 'categoría' : 'categorías'} correctamente.`,
+      'exito',
     );
   }
 
@@ -879,27 +1038,67 @@ export class PresupuestoService {
     };
   }
 
-  exportarRespaldoJson(): Observable<string | null> {
+  exportarRespaldoJson(personaId?: string): Observable<string | null> {
     return defer(() => {
-      const contenido = JSON.stringify(this.estado(), null, 2);
-      const blob = new Blob([contenido], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const enlace = document.createElement('a');
-      enlace.href = url;
-      enlace.download = 'presupuesto-mensual-cuadra.json';
-      enlace.click();
-      URL.revokeObjectURL(url);
+      const actual = this.estado();
+      if (personaId) {
+        const persona = actual.personas.find((p) => p.id === personaId);
+        if (!persona) {
+          throw new Error('No se encontró el perfil seleccionado para exportar.');
+        }
+
+        const estadoPersona: EstadoPresupuesto = {
+          personas: [persona],
+          personaActivaId: persona.id,
+          categorias: actual.categorias.filter((c) => c.personaId === persona.id),
+          ...(actual.proyeccionesAhorro !== undefined
+            ? {
+                proyeccionesAhorro: actual.proyeccionesAhorro.filter(
+                  (p) => p.personaId === persona.id,
+                ),
+              }
+            : {}),
+          ...(actual.cuentasAhorro !== undefined
+            ? {
+                cuentasAhorro: actual.cuentasAhorro.filter((c) => c.personaId === persona.id),
+              }
+            : {}),
+        };
+
+        const analisisPersona = this.servicioGemini.exportarHistorial(persona.id);
+        const respaldoPersona = {
+          ...estadoPersona,
+          ...(Object.keys(analisisPersona).length > 0 ? { analisisIa: analisisPersona } : {}),
+        };
+
+        const contenidoPersona = JSON.stringify(respaldoPersona, null, 2);
+        const slugNombre = this.normalizarNombreArchivo(persona.nombre) || 'persona';
+        this.descargarArchivoJson(contenidoPersona, `presupuesto-${slugNombre}-cuadra.json`);
+        this.notificacion.mostrarExito(
+          `Respaldo de ${persona.nombre} descargado`,
+          `Se guardó el presupuesto de ${persona.nombre} en un archivo JSON.`,
+        );
+        return of(contenidoPersona);
+      }
+
+      const analisisGlobal = this.servicioGemini.exportarHistorial();
+      const respaldoGlobal = {
+        ...actual,
+        ...(Object.keys(analisisGlobal).length > 0 ? { analisisIa: analisisGlobal } : {}),
+      };
+
+      const contenido = JSON.stringify(respaldoGlobal, null, 2);
+      this.descargarArchivoJson(contenido, 'presupuesto-mensual-cuadra.json');
       this.notificacion.mostrarExito(
-        'Respaldo descargado',
+        'Respaldo global descargado',
         'Tu presupuesto mensual se guardó en un archivo JSON.',
       );
       return of(contenido);
     }).pipe(
-      catchError(() => {
-        this.notificacion.mostrarError(
-          'No se pudo exportar el respaldo',
-          'Intenta nuevamente desde tu navegador.',
-        );
+      catchError((error: unknown) => {
+        const detalle =
+          error instanceof Error ? error.message : 'Intenta nuevamente desde tu navegador.';
+        this.notificacion.mostrarError('No se pudo exportar el respaldo', detalle);
         return of(null);
       }),
     );
@@ -908,14 +1107,9 @@ export class PresupuestoService {
   importarRespaldoJson(textoJson: string): Observable<boolean> {
     return this.ejecutarMutacion(
       () => {
-        const parseado = JSON.parse(textoJson) as EstadoPresupuesto;
-        if (
-          !parseado ||
-          !Array.isArray(parseado.personas) ||
-          !Array.isArray(parseado.categorias)
-        ) {
-          throw new Error('El archivo no tiene el formato de presupuesto esperado.');
-        }
+        const parseado = this.parsearRespaldoJson(textoJson);
+        const crudo = JSON.parse(textoJson) as { analisisIa?: unknown };
+        this.servicioGemini.reemplazarHistorial(crudo.analisisIa);
 
         return {
           personas: parseado.personas,
@@ -931,9 +1125,171 @@ export class PresupuestoService {
             : [],
         };
       },
-      'Respaldo importado',
+      'Respaldo global importado',
       'Se restauraron tus perfiles, categorías, cuentas y proyecciones.',
     );
+  }
+
+  importarRespaldoPersonaJson(textoJson: string, personaDestinoId?: string): Observable<boolean> {
+    let nombreImportado = '';
+    const esReemplazo = Boolean(
+      personaDestinoId && this.estado().personas.some((p) => p.id === personaDestinoId),
+    );
+
+    return defer(() => {
+      const parseado = this.parsearRespaldoJson(textoJson);
+      if (parseado.personas.length === 0) {
+        throw new Error('El archivo no contiene ningún perfil para importar.');
+      }
+      if (parseado.personas.length > 1) {
+        throw new Error(
+          'El archivo contiene múltiples perfiles. Usa la importación global para restaurarlo completo.',
+        );
+      }
+
+      const personaOrigen = parseado.personas[0];
+      nombreImportado = personaOrigen.nombre;
+      const actual = this.estado();
+      const reemplazaExistente = Boolean(
+        personaDestinoId && actual.personas.some((p) => p.id === personaDestinoId),
+      );
+      const nuevoPersonaId =
+        reemplazaExistente && personaDestinoId ? personaDestinoId : this.generarId('per');
+
+      const mapaCategoriaIds = new Map<string, string>();
+      const categoriasOrigen = parseado.categorias.filter((c) => c.personaId === personaOrigen.id);
+      const categoriasNormalizadas: CategoriaPresupuesto[] = categoriasOrigen.map((c) => {
+        const nuevoCatId = this.generarId('cat');
+        mapaCategoriaIds.set(c.id, nuevoCatId);
+        return {
+          ...c,
+          id: nuevoCatId,
+          personaId: nuevoPersonaId,
+        };
+      });
+
+      const cuentasOrigen = Array.isArray(parseado.cuentasAhorro)
+        ? parseado.cuentasAhorro.filter((c) => c.personaId === personaOrigen.id)
+        : [];
+      const cuentasNormalizadas: CuentaAhorro[] = cuentasOrigen.map((c) => ({
+        ...c,
+        id: this.generarId('cta'),
+        personaId: nuevoPersonaId,
+      }));
+
+      const proyeccionesOrigen = Array.isArray(parseado.proyeccionesAhorro)
+        ? parseado.proyeccionesAhorro.filter((p) => p.personaId === personaOrigen.id)
+        : [];
+      const proyeccionesNormalizadas: ProyeccionAhorro[] = proyeccionesOrigen.map((p) => ({
+        ...p,
+        id: this.generarId('proy'),
+        personaId: nuevoPersonaId,
+        categoriaIds: p.categoriaIds
+          .map((id) => mapaCategoriaIds.get(id))
+          .filter((id): id is string => Boolean(id)),
+      }));
+
+      const categoriaIdsAhorro = Array.isArray(personaOrigen.categoriaIdsAhorroAcumulado)
+        ? personaOrigen.categoriaIdsAhorroAcumulado
+            .map((id) => mapaCategoriaIds.get(id))
+            .filter((id): id is string => Boolean(id))
+        : undefined;
+
+      const personaNormalizada: PersonaPresupuesto = {
+        ...personaOrigen,
+        id: nuevoPersonaId,
+        ...(categoriaIdsAhorro !== undefined
+          ? { categoriaIdsAhorroAcumulado: categoriaIdsAhorro }
+          : {}),
+      };
+
+      const personasActualizadas = reemplazaExistente
+        ? actual.personas.map((p) => (p.id === nuevoPersonaId ? personaNormalizada : p))
+        : [...actual.personas, personaNormalizada];
+
+      const categoriasBase = reemplazaExistente
+        ? actual.categorias.filter((c) => c.personaId !== nuevoPersonaId)
+        : actual.categorias;
+
+      const cuentasBase = reemplazaExistente
+        ? (actual.cuentasAhorro ?? []).filter((c) => c.personaId !== nuevoPersonaId)
+        : (actual.cuentasAhorro ?? []);
+
+      const debeManejarProyecciones =
+        actual.proyeccionesAhorro !== undefined || proyeccionesNormalizadas.length > 0;
+      const proyeccionesBase = debeManejarProyecciones
+        ? this.materializarProyeccionesSiFalta(actual).filter(
+            (p) => !reemplazaExistente || p.personaId !== nuevoPersonaId,
+          )
+        : undefined;
+
+      const siguiente: EstadoPresupuesto = {
+        personas: personasActualizadas,
+        personaActivaId: nuevoPersonaId,
+        categorias: [...categoriasBase, ...categoriasNormalizadas],
+        ...(proyeccionesBase !== undefined
+          ? { proyeccionesAhorro: [...proyeccionesBase, ...proyeccionesNormalizadas] }
+          : {}),
+        cuentasAhorro: [...cuentasBase, ...cuentasNormalizadas],
+      };
+
+      this.guardarEnStorage(siguiente);
+      this.estado.set(siguiente);
+
+      const crudo = JSON.parse(textoJson) as { analisisIa?: unknown };
+      this.servicioGemini.importarHistorialPersona(
+        crudo.analisisIa,
+        nuevoPersonaId,
+        mapaCategoriaIds,
+      );
+
+      this.notificacion.mostrarExito(
+        esReemplazo ? `Perfil de ${nombreImportado} actualizado` : `Perfil de ${nombreImportado} importado`,
+        esReemplazo
+          ? `Se reemplazaron los datos de ${nombreImportado} sin afectar otros perfiles.`
+          : `Se agregó ${nombreImportado} con sus categorías, cuentas y proyecciones.`,
+      );
+      return of(true);
+    }).pipe(
+      catchError((error: unknown) => {
+        const detalle =
+          error instanceof Error ? error.message : 'Ocurrió un error al importar el perfil.';
+        this.notificacion.mostrarError('No se pudo importar el perfil', detalle);
+        return of(false);
+      }),
+    );
+  }
+
+  private parsearRespaldoJson(textoJson: string): EstadoPresupuesto {
+    const parseado = JSON.parse(textoJson) as EstadoPresupuesto;
+    if (
+      !parseado ||
+      !Array.isArray(parseado.personas) ||
+      !Array.isArray(parseado.categorias)
+    ) {
+      throw new Error('El archivo no tiene el formato de presupuesto esperado.');
+    }
+    return parseado;
+  }
+
+  private descargarArchivoJson(contenido: string, nombreArchivo: string): void {
+    const blob = new Blob([contenido], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = nombreArchivo;
+    enlace.click();
+    URL.revokeObjectURL(url);
+  }
+
+  private normalizarNombreArchivo(texto: string): string {
+    return texto
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
   }
 
   private ejecutarMutacion(

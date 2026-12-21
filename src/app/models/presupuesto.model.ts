@@ -10,6 +10,11 @@ export type ClasificacionCategoria =
   | 'transporte'
   | 'alimentacion'
   | 'suscripciones'
+  | 'compromisos'
+  | 'deudas_cuotas'
+  | 'salud_seguros'
+  | 'educacion'
+  | 'gustos_ocio'
   | 'otro_gasto';
 
 export interface PlantillaCategoriaFija {
@@ -22,7 +27,16 @@ export interface PlantillaCategoriaFija {
   descripcion: string;
 }
 
-export interface PersonaPresupuesto {
+export type PerfilRiesgoPersona = 'conservador' | 'moderado' | 'arriesgado';
+
+export interface ContextoFinancieroPersona {
+  situacionVivienda?: string;
+  objetivoPrincipal?: string;
+  perfilRiesgo?: PerfilRiesgoPersona;
+  contextoPersonal?: string;
+}
+
+export interface PersonaPresupuesto extends ContextoFinancieroPersona {
   id: string;
   nombre: string;
   edad?: number;

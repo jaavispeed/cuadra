@@ -22,34 +22,36 @@ import { FormatoMonedaPipe } from '../../shared/pipes/formato-moneda.pipe';
             </p>
           </div>
 
-          <button
-            type="button"
-            (click)="exportarPdf()"
-            [disabled]="exportandoPdf()"
-            aria-label="Descargar resumen financiero en PDF"
-            class="group inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#1e62ec] px-4.5 text-[13.5px] font-semibold text-white hover:bg-[#1854d1] dark:bg-[#5a96ff] dark:text-[#0d0e10] dark:hover:bg-[#75a7ff] active:scale-97 disabled:opacity-50 disabled:cursor-not-allowed transition-[transform,background-color] duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
-          >
-            @if (exportandoPdf()) {
-              <span class="h-3.5 w-3.5 rounded-full border-2 border-current border-t-transparent animate-spin"></span>
-              <span>Generando PDF...</span>
-            } @else {
-              <svg
-                class="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.9"
-                aria-hidden="true"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M12 3v11m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"
-                />
-              </svg>
-              <span>Resumen PDF</span>
-            }
-          </button>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              (click)="exportarPdf()"
+              [disabled]="exportandoPdf()"
+              aria-label="Descargar resumen financiero en PDF"
+              class="group inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#1e62ec] px-4.5 text-[13.5px] font-semibold text-white hover:bg-[#1854d1] dark:bg-[#5a96ff] dark:text-[#0d0e10] dark:hover:bg-[#75a7ff] active:scale-97 disabled:opacity-50 disabled:cursor-not-allowed transition-[transform,background-color] duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
+            >
+              @if (exportandoPdf()) {
+                <span class="h-3.5 w-3.5 rounded-full border-2 border-current border-t-transparent animate-spin"></span>
+                <span>Generando PDF...</span>
+              } @else {
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 3v11m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"
+                  />
+                </svg>
+                <span>Resumen PDF</span>
+              }
+            </button>
+          </div>
         </div>
 
         <section

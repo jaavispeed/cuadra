@@ -1,5 +1,6 @@
 import { Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AnalisisIaComponent } from './features/analisis-ia/analisis-ia.component';
 import { CategoriasPresupuestoComponent } from './features/categorias/categorias-presupuesto.component';
 import { DashboardPresupuestoComponent } from './features/dashboard/dashboard-presupuesto.component';
 import { ResumenMensualComponent } from './features/resumen/resumen-mensual.component';
@@ -7,11 +8,12 @@ import { PersonaPresupuesto, ResumenPersona } from './models/presupuesto.model';
 import { PresupuestoService } from './services/presupuesto.service';
 import { TemaService } from './services/tema.service';
 import { ModalAjustesComponent } from './shared/modal-ajustes/modal-ajustes.component';
+import { ModalIaComponent } from './shared/modal-ia/modal-ia.component';
 import { ModalPersonaComponent } from './shared/modal-persona/modal-persona.component';
 import { NotificacionGlobalComponent } from './shared/notificacion-global/notificacion-global.component';
 import { FormatoMonedaPipe } from './shared/pipes/formato-moneda.pipe';
 
-type VistaActiva = 'dashboard' | 'categorias' | 'resumen';
+type VistaActiva = 'dashboard' | 'categorias' | 'resumen' | 'analisis-ia';
 
 @Component({
   selector: 'app-root',
@@ -19,9 +21,11 @@ type VistaActiva = 'dashboard' | 'categorias' | 'resumen';
     DashboardPresupuestoComponent,
     CategoriasPresupuestoComponent,
     ResumenMensualComponent,
+    AnalisisIaComponent,
     NotificacionGlobalComponent,
     ModalPersonaComponent,
     ModalAjustesComponent,
+    ModalIaComponent,
     FormatoMonedaPipe,
   ],
   templateUrl: './app.html',
@@ -39,12 +43,14 @@ export class App {
   readonly modalPersonaAbierto = signal<boolean>(false);
   readonly personaEnEdicion = signal<PersonaPresupuesto | null>(null);
   readonly modalAjustesAbierto = signal<boolean>(false);
+  readonly modalIaAbierto = signal<boolean>(false);
   readonly posicionMenuPerfiles = signal<{ top: number; left: number }>({ top: 0, left: 0 });
 
   readonly pestanas: { id: VistaActiva; etiqueta: string }[] = [
     { id: 'dashboard', etiqueta: 'Dashboard' },
     { id: 'categorias', etiqueta: 'Categorías' },
     { id: 'resumen', etiqueta: 'Resumen' },
+    { id: 'analisis-ia', etiqueta: 'Análisis IA' },
   ];
 
   posicionarMenuPerfiles(): void {

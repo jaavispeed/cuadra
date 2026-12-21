@@ -11,7 +11,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { finalize, tap } from 'rxjs';
-import { PersonaPresupuesto } from '../../models/presupuesto.model';
+import { PerfilRiesgoPersona, PersonaPresupuesto } from '../../models/presupuesto.model';
 import { PresupuestoService } from '../../services/presupuesto.service';
 import { ModalDialogoComponent } from '../modal-dialogo/modal-dialogo.component';
 
@@ -91,6 +91,99 @@ import { ModalDialogoComponent } from '../modal-dialogo/modal-dialogo.component'
           }
         </div>
 
+        <details
+          [open]="tieneContextoInicial()"
+          class="rounded-[14px] border border-[#e6eaf0] dark:border-white/10 bg-[#f8fafc] dark:bg-[#1a1c21] px-3.5 py-2.5"
+        >
+          <summary class="cursor-pointer select-none text-[13px] font-medium text-[#1e62ec] dark:text-[#7fb1ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]">
+            Contexto para análisis con IA (opcional)
+          </summary>
+
+          <div class="mt-3 space-y-3 border-t border-[#eef2f7] dark:border-white/8 pt-3">
+            <div>
+              <label
+                for="persona-vivienda"
+                class="block text-[12.5px] font-medium text-[#161b22] dark:text-[#f3f4f6]"
+              >
+                Situación de vivienda
+              </label>
+              <select
+                id="persona-vivienda"
+                name="situacionVivienda"
+                [ngModel]="situacionVivienda()"
+                (ngModelChange)="situacionVivienda.set($event)"
+                class="mt-1.5 min-h-[38px] w-full rounded-[12px] border border-[#d3d9e2] dark:border-white/15 bg-white dark:bg-[#1e2025] px-3 text-[13.5px] text-[#161b22] dark:text-[#f3f4f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
+              >
+                <option value="">Sin especificar</option>
+                @for (opcion of opcionesVivienda; track opcion) {
+                  <option [value]="opcion">{{ opcion }}</option>
+                }
+              </select>
+            </div>
+
+            <div>
+              <label
+                for="persona-objetivo"
+                class="block text-[12.5px] font-medium text-[#161b22] dark:text-[#f3f4f6]"
+              >
+                Objetivo principal
+              </label>
+              <select
+                id="persona-objetivo"
+                name="objetivoPrincipal"
+                [ngModel]="objetivoPrincipal()"
+                (ngModelChange)="objetivoPrincipal.set($event)"
+                class="mt-1.5 min-h-[38px] w-full rounded-[12px] border border-[#d3d9e2] dark:border-white/15 bg-white dark:bg-[#1e2025] px-3 text-[13.5px] text-[#161b22] dark:text-[#f3f4f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
+              >
+                <option value="">Sin especificar</option>
+                @for (opcion of opcionesObjetivo; track opcion) {
+                  <option [value]="opcion">{{ opcion }}</option>
+                }
+              </select>
+            </div>
+
+            <div>
+              <label
+                for="persona-riesgo"
+                class="block text-[12.5px] font-medium text-[#161b22] dark:text-[#f3f4f6]"
+              >
+                Perfil de riesgo al invertir
+              </label>
+              <select
+                id="persona-riesgo"
+                name="perfilRiesgo"
+                [ngModel]="perfilRiesgo()"
+                (ngModelChange)="perfilRiesgo.set($event)"
+                class="mt-1.5 min-h-[38px] w-full rounded-[12px] border border-[#d3d9e2] dark:border-white/15 bg-white dark:bg-[#1e2025] px-3 text-[13.5px] text-[#161b22] dark:text-[#f3f4f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
+              >
+                <option value="">Sin especificar</option>
+                <option value="conservador">Conservador (prefiero seguridad)</option>
+                <option value="moderado">Moderado (equilibrio)</option>
+                <option value="arriesgado">Arriesgado (busco mayor retorno)</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                for="persona-contexto"
+                class="block text-[12.5px] font-medium text-[#161b22] dark:text-[#f3f4f6]"
+              >
+                Nota adicional
+              </label>
+              <input
+                id="persona-contexto"
+                name="contextoPersonal"
+                type="text"
+                maxlength="200"
+                [ngModel]="contextoPersonal()"
+                (ngModelChange)="contextoPersonal.set($event)"
+                placeholder="Ej. Planeo independizarme el próximo año"
+                class="mt-1.5 min-h-[38px] w-full rounded-[12px] border border-[#d3d9e2] dark:border-white/15 bg-white dark:bg-[#1e2025] px-3 text-[13.5px] text-[#161b22] dark:text-[#f3f4f6] placeholder:text-[#656d76] dark:placeholder:text-[#8c95a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
+              />
+            </div>
+          </div>
+        </details>
+
         @if (esEdicion() && puedeEliminar()) {
           <div class="border-t border-[#eef2f7] dark:border-white/8 pt-4">
             @if (!confirmandoEliminar()) {
@@ -169,11 +262,41 @@ export class ModalPersonaComponent {
 
   readonly nombre = signal<string>('');
   readonly edadTexto = signal<string | number>('');
+  readonly situacionVivienda = signal<string>('');
+  readonly objetivoPrincipal = signal<string>('');
+  readonly perfilRiesgo = signal<PerfilRiesgoPersona | ''>('');
+  readonly contextoPersonal = signal<string>('');
   readonly tocado = signal<boolean>(false);
   readonly tocadoEdad = signal<boolean>(false);
   readonly intentoEnvio = signal<boolean>(false);
   readonly procesando = signal<boolean>(false);
   readonly confirmandoEliminar = signal<boolean>(false);
+
+  readonly opcionesVivienda = [
+    'Vivo con familia / sin arriendo',
+    'Arriendo solo/a',
+    'Arriendo compartido / pareja',
+    'Casa propia / hipoteca',
+  ];
+
+  readonly opcionesObjetivo = [
+    'Armar o mantener fondo de emergencia',
+    'Juntar para pie de vivienda',
+    'Invertir y hacer crecer patrimonio',
+    'Viaje, estudio o meta a corto plazo',
+    'Ordenar gastos y salir de deudas',
+  ];
+
+  readonly tieneContextoInicial = computed(() => {
+    const editar = this.personaEditar();
+    if (!editar) return false;
+    return Boolean(
+      editar.situacionVivienda ||
+        editar.objetivoPrincipal ||
+        editar.perfilRiesgo ||
+        editar.contextoPersonal,
+    );
+  });
 
   readonly esEdicion = computed(() => this.personaEditar() !== null);
   readonly puedeEliminar = computed(() => this.servicioPresupuesto.personas().length >= 1);
@@ -202,6 +325,10 @@ export class ModalPersonaComponent {
       this.confirmandoEliminar.set(false);
       this.nombre.set(editar ? editar.nombre : '');
       this.edadTexto.set(editar?.edad !== undefined ? String(editar.edad) : '');
+      this.situacionVivienda.set(editar?.situacionVivienda ?? '');
+      this.objetivoPrincipal.set(editar?.objetivoPrincipal ?? '');
+      this.perfilRiesgo.set(editar?.perfilRiesgo ?? '');
+      this.contextoPersonal.set(editar?.contextoPersonal ?? '');
     });
   }
 
@@ -215,10 +342,16 @@ export class ModalPersonaComponent {
 
     this.procesando.set(true);
     const editar = this.personaEditar();
+    const contexto = {
+      situacionVivienda: this.situacionVivienda() || undefined,
+      objetivoPrincipal: this.objetivoPrincipal() || undefined,
+      perfilRiesgo: this.perfilRiesgo() || undefined,
+      contextoPersonal: this.contextoPersonal().trim() || undefined,
+    };
 
     const flujo$ = editar
-      ? this.servicioPresupuesto.actualizarPersona(editar.id, { nombre: limpio, edad })
-      : this.servicioPresupuesto.agregarPersona(limpio, edad);
+      ? this.servicioPresupuesto.actualizarPersona(editar.id, { nombre: limpio, edad, ...contexto })
+      : this.servicioPresupuesto.agregarPersona(limpio, edad, contexto);
 
     flujo$
       .pipe(
