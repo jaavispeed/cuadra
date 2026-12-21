@@ -37,13 +37,25 @@ type WalletCarrusel = 'principal' | 'ahorro';
           (keydown.arrowleft)="cambiarWallet(-1)"
           (keydown.arrowright)="cambiarWallet(1)"
         >
-          <div
-            class="carrusel-wallets"
-            [attr.data-animar]="carruselAnimado() ? 'true' : null"
-            (pointerdown)="iniciarDeslizamiento($event)"
-            (pointerup)="terminarDeslizamiento($event)"
-            (pointercancel)="cancelarDeslizamiento()"
-          >
+          <div class="flex items-center gap-1.5 sm:gap-3">
+            <button
+              type="button"
+              (click)="cambiarWallet(-1)"
+              aria-label="Tarjeta anterior"
+              class="relative z-10 flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-[#e6eaf0] dark:border-white/12 bg-white dark:bg-[#16171a] text-[#57606a] dark:text-[#a3abb5] hover:text-[#161b22] dark:hover:text-white hover:border-[#cfd7e3] dark:hover:border-white/20 active:scale-95 transition-[transform,color,border-color] duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+
+            <div
+              class="carrusel-wallets min-w-0 flex-1"
+              [attr.data-animar]="carruselAnimado() ? 'true' : null"
+              (pointerdown)="iniciarDeslizamiento($event)"
+              (pointerup)="terminarDeslizamiento($event)"
+              (pointercancel)="cancelarDeslizamiento()"
+            >
             <div
               class="carrusel-wallets-diapositiva"
               role="group"
@@ -775,49 +787,37 @@ type WalletCarrusel = 'principal' | 'ahorro';
             </div>
           </div>
 
-          <div class="mt-4 flex items-center justify-center gap-3">
-            <button
-              type="button"
-              (click)="cambiarWallet(-1)"
-              aria-label="Tarjeta anterior"
-              class="flex h-9 w-9 items-center justify-center rounded-full border border-[#e6eaf0] dark:border-white/12 bg-white dark:bg-[#16171a] text-[#57606a] dark:text-[#a3abb5] hover:text-[#161b22] dark:hover:text-white hover:border-[#cfd7e3] dark:hover:border-white/20 active:scale-95 transition-[transform,color,border-color] duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
-            >
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
-              </svg>
-            </button>
-
-            <div class="flex items-center gap-1.5">
-              @for (wallet of walletsCarrusel; track wallet.id) {
-                <button
-                  type="button"
-                  (click)="seleccionarWallet(wallet.id)"
-                  [attr.aria-label]="'Mostrar ' + wallet.nombre"
-                  [attr.aria-current]="walletActiva() === wallet.id ? 'true' : null"
-                  class="group flex h-9 items-center justify-center px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec] rounded-full"
-                >
-                  <span
-                    class="block h-2 rounded-full transition-[width,background-color] duration-300 ease-out"
-                    [class]="
-                      walletActiva() === wallet.id
-                        ? 'w-6 bg-[#161b22] dark:bg-[#f3f4f6]'
-                        : 'w-2 bg-[#cbd5e1] dark:bg-white/25 group-hover:bg-[#94a3b8]'
-                    "
-                  ></span>
-                </button>
-              }
-            </div>
-
             <button
               type="button"
               (click)="cambiarWallet(1)"
               aria-label="Tarjeta siguiente"
-              class="flex h-9 w-9 items-center justify-center rounded-full border border-[#e6eaf0] dark:border-white/12 bg-white dark:bg-[#16171a] text-[#57606a] dark:text-[#a3abb5] hover:text-[#161b22] dark:hover:text-white hover:border-[#cfd7e3] dark:hover:border-white/20 active:scale-95 transition-[transform,color,border-color] duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
+              class="relative z-10 flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-[#e6eaf0] dark:border-white/12 bg-white dark:bg-[#16171a] text-[#57606a] dark:text-[#a3abb5] hover:text-[#161b22] dark:hover:text-white hover:border-[#cfd7e3] dark:hover:border-white/20 active:scale-95 transition-[transform,color,border-color] duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec]"
             >
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
               </svg>
             </button>
+          </div>
+
+          <div class="mt-2.5 flex items-center justify-center gap-1.5">
+            @for (wallet of walletsCarrusel; track wallet.id) {
+              <button
+                type="button"
+                (click)="seleccionarWallet(wallet.id)"
+                [attr.aria-label]="'Mostrar ' + wallet.nombre"
+                [attr.aria-current]="walletActiva() === wallet.id ? 'true' : null"
+                class="group flex h-7 items-center justify-center px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1e62ec] rounded-full"
+              >
+                <span
+                  class="block h-2 rounded-full transition-[width,background-color] duration-300 ease-out"
+                  [class]="
+                    walletActiva() === wallet.id
+                      ? 'w-6 bg-[#161b22] dark:bg-[#f3f4f6]'
+                      : 'w-2 bg-[#cbd5e1] dark:bg-white/25 group-hover:bg-[#94a3b8]'
+                  "
+                ></span>
+              </button>
+            }
 
             <p class="sr-only" aria-live="polite">
               Tarjeta {{ indiceWalletActiva() + 1 }} de {{ walletsCarrusel.length }}: {{ walletsCarrusel[indiceWalletActiva()].nombre }}
